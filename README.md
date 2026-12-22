@@ -4,7 +4,7 @@
 
 For this project, I replaced the stock Samsung operating system on a **Samsung Galaxy Tab S6 Lite (SM-P610 / gta4xlwifi)** with **LineageOS 23.2**, an Android 16-based custom ROM.
 
-The objective was to gain practical experience with Android device management, bootloader unlocking, ADB, custom recovery environments, firmware compatibility, operating system deployment, and troubleshooting.
+The objective was to gain practical experience with Android device management, bootloader unlocking, ADB, custom recovery environments, firmware compatibility, operating system deployment, Google Apps installation, and troubleshooting.
 
 ## Device Information
 
@@ -19,13 +19,12 @@ The objective was to gain practical experience with Android device management, b
 
 ## Tools and Technologies Used
 
-The project involved several Android development and device-management tools, including:
-
 - Android Debug Bridge (ADB)
 - Samsung Download Mode
 - LineageOS Recovery
 - Samloader
 - LineageOS installation packages
+- MindTheGapps
 - Windows Command Prompt / PowerShell
 - USB debugging
 - Android Developer Options
@@ -67,6 +66,49 @@ adb sideload lineage-23.2-<build>-gta4xlwifi-signed.zip
 ```
 
 After installation completed successfully, the tablet booted into LineageOS.
+
+## Google Apps Installation
+
+After LineageOS was installed, I added Google services using **MindTheGapps for Android 16 / ARM64**.
+
+The package used was:
+
+```text
+MindTheGapps-16.0.0-arm64-20261023_034858.zip
+```
+
+I renamed the package to:
+
+```text
+gapps.zip
+```
+
+and placed it inside the Android platform-tools directory.
+
+From LineageOS Recovery, I selected:
+
+**Apply Update → Apply from ADB**
+
+Then I sideloaded the package from the computer:
+
+```bash
+adb sideload gapps.zip
+```
+
+During this process, I encountered two issues:
+
+- Windows had renamed the package to `gapps.zip.zip`
+- ADB temporarily reported the tablet as `unauthorized`
+
+I corrected the filename, re-established ADB authorization, and verified the connection using:
+
+```bash
+adb devices
+```
+
+After the connection was restored, the Google Apps package sideloaded successfully.
+
+The tablet was then rebooted and launched successfully with Google services available.
 
 ---
 
@@ -248,9 +290,55 @@ This is useful for operating-system installation, recovery, and device troublesh
 
 ---
 
+### Issue 6 – Google Apps File and ADB Authorization Problems
+
+#### Problem
+
+While installing Google Apps, the package initially failed to sideload correctly.
+
+Windows had renamed the file to:
+
+```text
+gapps.zip.zip
+```
+
+ADB also temporarily displayed the device as:
+
+```text
+unauthorized
+```
+
+#### Solution
+
+I corrected the filename to:
+
+```text
+gapps.zip
+```
+
+I then re-established the USB debugging authorization and checked the connection using:
+
+```bash
+adb devices
+```
+
+Once the device was detected correctly, I returned to LineageOS Recovery and successfully ran:
+
+```bash
+adb sideload gapps.zip
+```
+
+#### What I Learned
+
+Small file-management issues and device authorization states can interrupt deployment even when the main operating-system installation is working correctly.
+
+Verifying filenames, connection status, and ADB authorization helped isolate and resolve the problem quickly.
+
+---
+
 ## Final Result
 
-The Samsung Galaxy Tab S6 Lite successfully booted into **LineageOS 23.2**.
+The Samsung Galaxy Tab S6 Lite successfully booted into **LineageOS 23.2 with Google services installed and functioning**.
 
 The project resulted in a functional Android 16-based custom operating system replacing Samsung's original One UI environment.
 
@@ -261,8 +349,10 @@ More importantly, the project provided practical experience with:
 - Samsung Download Mode
 - Custom recovery environments
 - Operating-system installation
+- Google Apps deployment
 - Firmware compatibility
 - Command-line troubleshooting
+- Device authorization
 - Device-state verification
 - Failure recovery
 - Root-cause analysis
@@ -271,7 +361,7 @@ More importantly, the project provided practical experience with:
 
 The most valuable part of this project was not simply installing LineageOS.
 
-Several stages failed during the installation process, particularly while configuring the recovery environment. Rather than restarting the entire procedure, I used error messages, device-state information, ADB commands, and controlled retries to identify the cause of each failure.
+Several stages failed during the installation process, particularly while configuring the recovery environment and installing Google Apps. Rather than restarting the entire procedure, I used error messages, device-state information, ADB commands, file verification, and controlled retries to identify the cause of each failure.
 
 This project strengthened my ability to approach technical problems systematically:
 
